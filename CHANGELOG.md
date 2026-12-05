@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.1](https://github.com/Coalfire-CF/terraform-azurerm-key-vault/compare/v3.0.0...v3.0.1) (2026-12-05)
+
+
+### Miscellaneous
+
+* **deps:** bump the org-actions group across 1 directory with 7 updates ([#183](https://github.com/Coalfire-CF/terraform-azurerm-key-vault/issues/183)) ([727f8e2](https://github.com/Coalfire-CF/terraform-azurerm-key-vault/commit/727f8e2d339f42ac09438ffbfe970079df41c338))
+
+
+### Documentation
+
+* wrap Markdown lines at 120 characters (Coalfire-CF/Actions[#375](https://github.com/Coalfire-CF/terraform-azurerm-key-vault/issues/375)) ([#179](https://github.com/Coalfire-CF/terraform-azurerm-key-vault/issues/179)) ([f2b6274](https://github.com/Coalfire-CF/terraform-azurerm-key-vault/commit/f2b6274dd078424456e3c5d703e53df5bd955174))
+
 ## [3.0.0](https://github.com/Coalfire-CF/terraform-azurerm-key-vault/compare/v2.0.1...v3.0.0) (2026-10-21)
 
 
