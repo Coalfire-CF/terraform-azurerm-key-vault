@@ -1,0 +1,46 @@
+name: "Canary: app-key environments L1"
+
+# Called by zz-env-canary.yml with secrets: inherit (the auto-merge shape).
+# Reads the keys in an environment job, then passes them by name to L2.
+
+on:
+  workflow_call:
+    secrets:
+      AUTOMERGE_APP_PRIVATE_KEY:
+        required: true
+      RELEASE_APP_PRIVATE_KEY:
+        required: true
+      # Not required: it exists only in the environments, and a required
+      # secret missing at call time would fail the whole canary run.
+      ENV_CANARY:
+        required: false
+
+permissions: {}
+
+jobs:
+  l1-env:
+    name: Canary L1 mt-automerge
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: mt-automerge
+      deployment: false
+    steps:
+      - name: Print canary state
+        env:
+          CANARY: ${{ secrets.ENV_CANARY }}
+          KEY: ${{ secrets.AUTOMERGE_APP_PRIVATE_KEY }}
+        run: |
+          set -uo pipefail
+          echo "event=${GITHUB_EVENT_NAME} ref=${GITHUB_REF} environment=mt-automerge"
+          if [ -n "${CANARY:-}" ]; then echo "set=yes"; else echo "set=no"; fi
+          if [ -z "${KEY:-}" ]; then echo "fp=none"; exit 0; fi
+          fp="$(printf '%s\n' "$KEY" | openssl rsa -pubout -outform DER 2>/dev/null | openssl sha256 -binary | openssl base64)" || fp=unreadable
+          echo "fp=${fp}"
+
+  l2:
+    permissions: {}
+    uses: ./.github/workflows/zz-env-canary-l2.yml
+    secrets:
+      RELEASE_APP_PRIVATE_KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+      ENV_CANARY: ${{ secrets.ENV_CANARY }}
