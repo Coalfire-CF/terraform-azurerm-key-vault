@@ -1,0 +1,35 @@
+name: "Canary: app-key environments L2"
+
+# Called by L1 with secrets passed by name (the release-clean shape).
+
+on:
+  workflow_call:
+    secrets:
+      # Not required, matching the release-clean shape.
+      RELEASE_APP_PRIVATE_KEY:
+        required: false
+      ENV_CANARY:
+        required: false
+
+permissions: {}
+
+jobs:
+  l2-env:
+    name: Canary L2 mt-release
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: mt-release
+      deployment: false
+    steps:
+      - name: Print canary state
+        env:
+          CANARY: ${{ secrets.ENV_CANARY }}
+          KEY: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+        run: |
+          set -uo pipefail
+          echo "event=${GITHUB_EVENT_NAME} ref=${GITHUB_REF} environment=mt-release"
+          if [ -n "${CANARY:-}" ]; then echo "set=yes"; else echo "set=no"; fi
+          if [ -z "${KEY:-}" ]; then echo "fp=none"; exit 0; fi
+          fp="$(printf '%s\n' "$KEY" | openssl rsa -pubout -outform DER 2>/dev/null | openssl sha256 -binary | openssl base64)" || fp=unreadable
+          echo "fp=${fp}"
