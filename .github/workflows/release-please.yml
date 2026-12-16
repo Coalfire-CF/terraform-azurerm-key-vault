@@ -16,7 +16,7 @@ on:
 
 jobs:
   create-release:
-    uses: Coalfire-CF/Actions/.github/workflows/release-please.yml@d4bff8d6e5fe876c646f3ddbf36271a08fa2b0b9 # main (pre-release canary)
+    uses: Coalfire-CF/Actions/.github/workflows/release-please.yml@cb8f3390830680efb930b3d49792ad0db80f6588 # main (pre-release canary)
     with:
       publish_draft: true
     secrets: inherit
